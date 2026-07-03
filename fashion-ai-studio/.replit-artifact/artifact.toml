@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Fashion AI Studio"
+version = "1.0.0"
+id = "artifacts/fashion-ai-studio"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24077
+
+[services.development]
+run = "pnpm --filter @workspace/fashion-ai-studio run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/fashion-ai-studio", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/fashion-ai-studio/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24077"
+BASE_PATH = "/"
